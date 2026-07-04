@@ -1,0 +1,52 @@
+Ball League prototype setup
+
+Scenes
+1. Create LobbyScene.
+   - Add an empty GameObject named Launcher.
+   - Add BallLeagueLauncher.
+   - Optional: create a Canvas with a Play button and status Text, then assign them.
+   - Add LobbyScene to Build Settings before GameScene.
+
+2. Create GameScene.
+   - Add arena floor, walls, two goal trigger zones, Main Camera, Directional Light.
+   - Add an empty GameObject named GameManager and add BallLeagueGameManager.
+   - Add an empty GameObject named MatchManager and add BallLeagueMatchManager plus PhotonView.
+   - Add two spawn transforms named PlayerOneSpawn and PlayerTwoSpawn.
+   - Add one spawn transform named MatchBallSpawn.
+   - Assign those spawn transforms to GameManager and MatchManager.
+   - Add ThirdPersonBallCamera to Main Camera.
+   - Add GameScene to Build Settings after LobbyScene.
+
+Required prefabs
+1. Assets/Resources/BallPlayer.prefab
+   - Sphere mesh
+   - Rigidbody
+   - SphereCollider
+   - PhotonView
+   - BallPlayerController
+   - PlayerCollisionExplosion
+   - PhotonView Observed Components: BallPlayerController
+
+2. Assets/Resources/MatchBall.prefab
+   - Larger sphere mesh
+   - Rigidbody
+   - SphereCollider
+   - PhotonView
+   - MatchBallController
+   - PhotonView Observed Components: MatchBallController
+
+Goal triggers
+- Add GoalTrigger to each goal trigger volume.
+- Enable Is Trigger on the goal collider.
+- For the player one's opponent goal, set Scoring Player Index to 0.
+- For the player two's opponent goal, set Scoring Player Index to 1.
+
+Old Input Manager
+- Movement uses Horizontal and Vertical.
+- Jump uses Jump.
+- Nitro uses Left Shift by default.
+
+Photon
+- Photon AppId is read from the existing PhotonServerSettings asset.
+- Room size is fixed at 2 players.
+- PUN Resources prefab names must match BallPlayer and MatchBall.
